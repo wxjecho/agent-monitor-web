@@ -1,0 +1,22 @@
+{
+  "name": "agent-monitor-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Multi AI Agent session monitor dashboard MVP",
+  "workspaces": [
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "node --watch server/index.js",
+    "dev:client": "npm --workspace client run dev -- --host 0.0.0.0 --port 3000",
+    "mock": "node server/mockAgents.js",
+    "install:all": "npm install"
+  },
+  "dependencies": {
+    "concurrently": "^9.2.1",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "ws": "^8.18.3"
+  }
+}
